@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <title>Agenda de Contatos</title>
+    <style>
+
+        /* Estilo do corpo da página */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Container centralizado */
+        .container {
+            width: 500px;
+            margin: 50px auto;
+            padding: 20px 30px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        h2 {
+            color: #555;
+            margin-top: 30px;
+        }
+
+        /* Inputs e botões */
+        input[type="text"], input[type="tel"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        /* Lista de contatos */
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: #f9f9f9;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contato-nome {
+            font-weight: bold;
+        }
+
+        .contato-telefone {
+            color: #555;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Agenda de Contatos</h1> 
+
+
+        <div id="mensagem"class="{{ classe_mensagem }}">
+            {{ mensagem }}
+        </div>
+
+        <!-- Formulário para adicionar contato -->
+        <h2>Adicionar Contato</h2>
+        <form action="/adicionar" method="POST">
+            <input type="text" name="nome" placeholder="Nome" required>
+            <input type="tel" name="telefone" placeholder="Telefone" required>
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <hr>
+
+        <!-- Listagem de contatos -->
+        <h2>Contatos</h2>
+        {% if contatos %}
+            <ul>
+            {% for nome, telefone in contatos.items() %}
+                <li>
+                    <span class="contato-nome">{{ nome }}</span>
+                    <span class="contato-telefone">{{ telefone }}</span>
+                    <form action="/deletar" method="POST" style="margin:0;">
+                        <input type="hidden" name="nome" value="{{ nome }}">
+                        <button type="submit">Deletar</button>
+                    </form>
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>Nenhum contato cadastrado.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
